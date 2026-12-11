@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Cashback reset reminder</title>
+<link rel="stylesheet" href="./style.css">
+<main>
+  <h1>Cashback reset reminder</h1>
+  <p>Enter the next confirmed reset in German local time. A daily or weekly quota does not establish the reset time.</p>
+  <form id="settings">
+    <label>Campaign <input id="campaign" required maxlength="80" placeholder="Campaign name"></label>
+    <label>Official campaign URL <input id="url" type="url" required placeholder="https://…"></label>
+    <label>Reset (Europe/Berlin) <input id="reset" type="datetime-local" min="2000-01-01T00:00" max="2099-12-31T23:59" required></label>
+    <label id="occurrence-label" hidden>Clock change: which occurrence?
+      <select id="occurrence">
+        <option value="">Choose an occurrence</option>
+        <option value="0">First (summer time)</option>
+        <option value="1">Second (standard time)</option>
+      </select>
+    </label>
+    <button>Set reminder</button>
+  </form>
+  <p id="status" role="status"></p>
+  <p id="countdown" role="timer"></p>
+  <section id="actions" hidden aria-label="Reminder actions">
+    <a id="official" rel="noreferrer noopener" target="_blank">Open official campaign</a>
+    <button id="calendar" type="button">Download calendar reminder</button>
+  </section>
+  <p>Keep this tab open and awake for the countdown. Import the calendar file for an alert even when this page is closed, if your calendar supports it. The page does not send your inputs anywhere; a synced calendar may share the event details with your calendar provider.</p>
+  <h2>Manual claim examples</h2>
+  <p><a rel="noreferrer" href="https://www.wagner-cashback.com/de-DE/?Land=DE">Wagner</a> (weekly quota) · <a rel="noreferrer" href="https://www.pepsi-gratistesten.de/">Pepsi</a> (daily quota). Check campaign dates and terms before entering a reset.</p>
+</main>
+<script type="module" src="./app.mjs"></script>
+</html>
